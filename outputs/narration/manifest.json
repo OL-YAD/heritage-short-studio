@@ -1,0 +1,87 @@
+{
+  "provider": "gemini",
+  "regenerated": 0,
+  "cached": 10,
+  "shots": [
+    {
+      "shot_id": "shot_01",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_01.wav",
+      "duration_sec": 5.45,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_02",
+      "speaker": "mother",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_02.wav",
+      "duration_sec": 7.53,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_03",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_03.wav",
+      "duration_sec": 6.44,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_04",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_04.wav",
+      "duration_sec": 10.97,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_05",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_05.wav",
+      "duration_sec": 7.58,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_06",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_06.wav",
+      "duration_sec": 4.88,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_07",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_07.wav",
+      "duration_sec": 4.72,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_08",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_08.wav",
+      "duration_sec": 5.55,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_09",
+      "speaker": "narrator",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_09.wav",
+      "duration_sec": 9.01,
+      "cache_hit": true
+    },
+    {
+      "shot_id": "shot_10",
+      "speaker": "mother",
+      "provider": "gemini",
+      "audio_path": "outputs/narration/shot_10.wav",
+      "duration_sec": 7.83,
+      "cache_hit": true
+    }
+  ]
+}
