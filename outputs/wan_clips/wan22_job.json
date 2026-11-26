@@ -1,0 +1,33 @@
+{
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "shots": [
+    {
+      "shot_id": "shot_01",
+      "keyframe": "outputs/keyframes/shot_01.png",
+      "motion_prompt": "Gentle subtle camera push-in toward the doorway, morning breeze softly swaying the mother's white shawl.",
+      "duration_sec": 6.5,
+      "seed": 1012
+    },
+    {
+      "shot_id": "shot_02",
+      "keyframe": "outputs/keyframes/shot_02.png",
+      "motion_prompt": "Mother gently nods while speaking warmly, soft natural blink, camera holds steady with subtle breathing drift.",
+      "duration_sec": 7.5,
+      "seed": 1022
+    },
+    {
+      "shot_id": "shot_06",
+      "keyframe": "outputs/keyframes/shot_06.png",
+      "motion_prompt": "Quick subtle push-in on his startled expression as the phone glows in his hand.",
+      "duration_sec": 6.5,
+      "seed": 1066
+    },
+    {
+      "shot_id": "shot_10",
+      "keyframe": "outputs/keyframes/shot_10.png",
+      "motion_prompt": "Soft wisps of steam rising gently from the coffee cup, mother calmly lowers the cup slightly with a warm knowing smile, gentle zoom out.",
+      "duration_sec": 9.5,
+      "seed": 1113
+    }
+  ]
+}
