@@ -1,0 +1,12 @@
+{
+  "stats": {
+    "refs_regenerated": 0,
+    "refs_cached": 2,
+    "keyframes_regenerated": 0,
+    "keyframes_cached": 10
+  },
+  "refs": {
+    "mother": "outputs/refs/mother.png",
+    "son": "outputs/refs/son.png"
+  }
+}
