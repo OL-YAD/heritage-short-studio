@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cand_01",
+    "seed": 2026,
+    "latency_sec": 10.96,
+    "success": true,
+    "error": null
+  },
+  {
+    "id": "cand_02",
+    "seed": 2127,
+    "latency_sec": 8.52,
+    "success": true,
+    "error": null
+  },
+  {
+    "id": "cand_03",
+    "seed": 2228,
+    "latency_sec": 8.61,
+    "success": true,
+    "error": null
+  }
+]

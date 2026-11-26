@@ -1,0 +1,28 @@
+{
+  "model": "ACE-Step/Ace-Step-v1.5",
+  "caption": "warm Ethiopian acoustic krar and gentle nylon guitar underscore, subtle nostalgic tizita pentatonic melody, intimate, no vocals, instrumental",
+  "instrumental": true,
+  "bpm": 78,
+  "key": "D minor",
+  "duration_sec": 85.0,
+  "selected_candidate": "cand_01",
+  "candidates": [
+    {
+      "id": "cand_01",
+      "seed": 2026
+    },
+    {
+      "id": "cand_02",
+      "seed": 2127
+    },
+    {
+      "id": "cand_03",
+      "seed": 2228
+    }
+  ],
+  "spotting_notes": [
+    "00:00-00:38 Gentle warm krar & acoustic guitar under departure and rules 1-3",
+    "00:38-00:54 Slightly faster plucked rhythm as the 9 rules and 7-ring panic rise",
+    "00:54-01:15 Pause/duck cleanly on dial tone, then return warmly as mother pours coffee"
+  ]
+}
