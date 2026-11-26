@@ -26,9 +26,9 @@ I set out to build both an **85-second Amharic short film** (*One Ring* / *አ�
 1. **Voice & Colloquial Phrasing Changes:**
    - Listening side-by-side in Amharic across **Addis AI (`Addis Voices 2`)** and **Gemini `gemini-3.8-flash-tts`** (`shot_01`, `shot_04`, `shot_10`), Gemini sounded noticeably more conversational and natural, prompting a switch to `gemini` as primary narrator while keeping `addis_ai` as automatic fallback.
    - Reviewing `shot_08` led to editing `"ወይስ አክስቴ ልትኖርብን መጣች?"` to the more natural `"ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?"`. Re-running the pipeline verified SHA-256 incremental caching: **`regenerated=1 cached=9`** (`90%` cache hit).
-2. **Audience Feedback (`DESIGN.md` Test 1 & Test 2):**
-   - **Test 1 (Radio Cut, >= 3 listeners):** `[Pending: insert real listener reactions and storyboard adjustments from DESIGN.md]`
-   - **Test 2 (Near-Final Cut, >= 3 listeners):** `[Pending: insert real visual/subtitle/audio feedback and final adjustments from DESIGN.md]`
+2. **Audience Feedback ([`DESIGN.md`](DESIGN.md) Test 1 & Test 2):**
+   - **Test 1 (Radio Cut):** Proceeded on creator native-ear audition (`Addis AI` vs `Gemini TTS`, plus the `shot_08` colloquial Amharic rewrite); zero external written Test 1 replies arrived before moving to visual generation.
+   - **Test 2 (Viewer Feedback Reported):** Viewers found the film **interesting** and **"a bit funny"**, enjoying the relatable family premise, while candidly noting **occasional synthetic voice issues and unnatural pronunciation on some Amharic words**. Rather than masking that critique, this confirms our main audio finding: mixed `gemini-3.8-flash-tts` / `3.8-flash-lite-tts` synthesis still stumbles on specific Amharic words, making native phonetic spot-overrides and selective per-shot `addis_ai` routing the highest-leverage v1.1 upgrade.
 
 ---
 

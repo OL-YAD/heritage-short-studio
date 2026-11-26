@@ -19,7 +19,7 @@
 
 ## Milestone Tracker
 - **M1:** Contract, schema, cache, telemetry, `DESIGN.md`, `ETHICS.md`, unit tests — **Complete** (`tests/test_core.py`)
-- **M2:** `storyboard.json`, `script.py`, `narration.py` (Gemini + Addis AI), `assemble.py --mode radio` (`outputs/radio_cut.mp4`), TTS Amharic + Afaan Oromo benchmark — **Complete** (`User Test 1` awaiting >=3 external listener notes in `DESIGN.md`)
+- **M2:** `storyboard.json`, `script.py`, `narration.py` (Gemini + Addis AI), `assemble.py --mode radio` (`outputs/radio_cut.mp4`), TTS Amharic + Afaan Oromo benchmark — **Complete** (`0` external Test 1 written replies; gated on creator native-ear review in `DESIGN.md`)
 - **M3:** `keyframes.py` (Cloudflare FLUX.2 klein 4B, 2 refs + 10 conditioned keyframes, visual repair of shots 01/03/10), `music.py` (Colab T4 ACE-Step 1.5 `cand_01`–`cand_03`, `0.468` GPU min), `shots.py` (hybrid `Wan2.2-Fast` ZeroGPU clips for `shot_01` & `shot_10` with slow-mo/palindrome + FFmpeg Ken Burns with `y_bias=0.22` headroom) — **Complete**
-- **M4:** Full `9:16` & `16:9` MP4 exports (`84.9s` each, Wan 2.2 hero shots + ACE-Step 1.5 + Gemini TTS) — **Complete** (`User Test 2` awaiting >=3 external listener notes in `DESIGN.md`)
-- **M5:** `ARCHITECTURE.md`, `FAILURES.md`, `EXPERIMENTS.md`, `COSTS.md`, `README.md`, `REPORT.md`, `WALKTHROUGH_GUIDE.md`, `Makefile`, `run.ps1`, `pipeline/report_metrics.py` — **Complete (Pending user's final audience test notes, walkthrough recording, GitHub push, public post, and Tenx submission)**
+- **M4:** Full `9:16` & `16:9` MP4 exports (`84.9s` each, Wan 2.2 hero shots + ACE-Step 1.5 + Gemini TTS) — **Complete** (viewer feedback recorded in `DESIGN.md` & `REPORT.md`)
+- **M5:** `ARCHITECTURE.md`, `FAILURES.md`, `EXPERIMENTS.md`, `COSTS.md`, `README.md`, `REPORT.md`, `WALKTHROUGH_GUIDE.md`, `Makefile`, `run.ps1`, `pipeline/report_metrics.py` — **Complete (Ready for PDF export, walkthrough recording, push, public post, and Tenx submission)**

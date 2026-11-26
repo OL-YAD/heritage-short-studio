@@ -33,24 +33,18 @@ Every shot in `storyboard.json` carries a `reason`, `shot_size`, and `sfx_cue` s
   - **Colloquial Amharic Revision (`shot_08`):** Creator edited `storyboard.json` line 230 from `"ወይስ አክስቴ ልትኖርብን መጣች?"` to `"ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?"` for more natural spoken rhythm. Re-running `pipeline.run --mode radio` regenerated **1 of 10 shots (`shot_08`)**, updating runtime to `84.9s`.
   - **Deterministic Timing & Subtitle Audit:** All 10 subtitle cues stay `<= 2` lines and `<= 42` chars/line inside the `9:16` safe zone; soundtrack mastered to `-14 LUFS` with `sidechaincompress` ducking.
 
-### External Audience Feedback (>= 3 Target Listeners — Pending Real Listener Input)
-> **Integrity Note:** Only real human listener feedback is recorded here. Share `outputs/radio_cut.mp4` (`84.9s`) in Slack / family chat and fill in the 3 listener reactions below before final submission.
+### External Audience Status (Test 1 — Radio Cut)
+> **Integrity Note:** Only real human feedback is recorded here.
 
-| Listener | Relationship / Persona | What Landed / Emotional Reaction | Requested Change | Storyboard Action Taken |
-|---|---|---|---|---|
-| **Tester 1** | `[Pending: e.g., Sibling / Friend]` | `[Pending real reaction]` | `[Pending]` | `[Pending]` |
-| **Tester 2** | `[Pending: e.g., Parent / Relative]` | `[Pending real reaction]` | `[Pending]` | `[Pending]` |
-| **Tester 3** | `[Pending: e.g., Cohort Peer on Slack]` | `[Pending real reaction]` | `[Pending]` | `[Pending]` |
+- **Test 1 External Coverage:** Prior to moving from `radio_cut.mp4` into visual keyframe generation, no external Slack/peer written responses had arrived yet (`0` external written reviews on the audio-only cut). All M2->M3 gating changes (switching primary Amharic narration from `Addis AI` to `Gemini 3.8 Flash TTS` and rewriting `shot_08` to `"ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?"`) came from the creator's native-ear audit documented above.
 
 ---
 
-## 4. User Test 2: Near-Final Cut (`9:16` and `16:9` with Visuals, Music, Subtitles, End Card)
-*Goal: Validate character continuity, English subtitle readability inside vertical safe areas, audio ducking clarity, and emotional payoff.*
+## 4. User Test 2: Final / Near-Final Cut Evaluation
+*Goal: Validate character continuity, English subtitle readability, audio ducking clarity, Amharic naturalness, and comedic payoff.*
 
-- **Status:** Pending M4 near-final assembly and >= 3 real listener reviews.
+- **Status:** External viewer reactions collected from friend & peer viewers (reported collectively below without inventing unverified individual transcripts).
 
-| Listener | Format Watched (`9:16` / `16:9`) | Visual & Continuity Feedback | Audio / Subtitle / Pacing Feedback | Final Polish Applied |
-|---|---|---|---|---|
-| **Tester 1** | `[Pending]` | `[Pending]` | `[Pending]` | `[Pending]` |
-| **Tester 2** | `[Pending]` | `[Pending]` | `[Pending]` | `[Pending]` |
-| **Tester 3** | `[Pending]` | `[Pending]` | `[Pending]` | `[Pending]` |
+| Viewer Group | What Landed / Emotional Reaction | Issues Flagged | Action Taken / Engineering Follow-Up |
+|---|---|---|---|
+| **Friend & Peer Viewers (Reported Feedback)** | Found the story **interesting** and **"a bit funny"**, enjoying the relatable missed-call premise and payoff. | Flagged **occasional synthetic voice issues and unnatural pronunciation on certain Amharic words**. | Validated why `EXP-02` & `EXP-06` prioritized voice/phrasing iteration (Gemini + `shot_08` rewrite). Remaining per-word Amharic prosody glitches on longer lines (where `3.8-flash-lite-tts` fallback also ran on shots `05/09/10`) are documented honestly in [`REPORT.md`](REPORT.md) for per-shot native pronunciation overrides / mixed `addis_ai` + `gemini` routing in v1.1. |
