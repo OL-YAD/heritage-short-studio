@@ -1,65 +1,99 @@
 # Project Report: *One Ring* (`አንድ ጥሪ`) — The Heritage Short
 
-> **Note:** Export/upload this report as a PDF or Word document (or share via public Google Doc link) for Assignment 1. Fill in the `[Pending]` audience feedback quotes after running your >= 3 real listener checks in [`DESIGN.md`](DESIGN.md).
+| Field | Value |
+|---|---|
+| **Author** | Olyad Temesgen |
+| **Repository** | https://github.com/OL-YAD/heritage-short-studio |
+| **Deliverables** | `outputs/film_9x16.mp4` (`1080x1920`, `28.31 MiB`), `outputs/film_16x9.mp4` (`1920x1080`, `28.53 MiB`), `outputs/radio_cut.mp4` (`2.31 MiB`) |
+| **Runtime & Audio** | `84.92s` (`24 fps`, `10` shots + `3.0s` AI end card), Amharic narration, English subtitles, `-14.09 LUFS` / `-0.82 dBTP` |
+| **Spend & Compute** | **`$0.00` cash** · `6.8332 ETB` from free signup credit (`Br 493.17` left) · `0.468` Colab T4 GPU min · `2` HF ZeroGPU clips (`100` calls in `runs.jsonl`) |
+| **Consent & Ethics** | Stylized fictional characters + synthetic AI voices only (zero real likeness/voice cloned); Apache 2.0 (`FLUX.2 klein 4B`, `Wan 2.2`) & MIT (`ACE-Step 1.5`); 3.0s end card + platform AI disclosure |
 
 ---
 
 ## 1. What I Set Out to Make and For Whom
-I set out to build both a **60–90 second Amharic short film** (*One Ring* / *አንድ ጥሪ*) and a **single-command, schema-driven AI studio pipeline** that regenerates the film reproducibly from [`storyboard.json`](storyboard.json).
+I set out to build both an **85-second Amharic short film** (*One Ring* / *አንድ ጥሪ*) and a **single-command, schema-driven AI studio pipeline** that regenerates the film reproducibly from [`storyboard.json`](storyboard.json).
 
-- **The Story:** A true-to-life Ethiopian family memory about leaving home for the city with one rule from your mother—*"Don't call. Just ring. Calls cost money. One ring means you're alive"*—which grows into nine notebook-tracked ring codes until seven frantic rings force an anxious call back, revealing mother calmly drinking coffee: *"Seven means call me. Now, since you're paying, sit down—let me tell you about your aunt."*
-- **Target Audience:** Young Ethiopians living away from home (`9:16` vertical for Telegram, TikTok, Reels) and parents/relatives (`16:9` horizontal for YouTube/family chats).
-- **Intended Impact:** Immediate laughter of recognition followed by warmth—the kind of clip you immediately forward to your mother or sibling.
+- **The Story:** A true-to-life Ethiopian family memory about leaving home for the city with one rule from your mother—*"Don't call. Just ring. Calls cost money. One ring means you're alive"*—which escalates through nine notebook-tracked missed-call rules until seven frantic rings force an anxious call back, revealing Mother calmly sitting with *jebena* coffee: *"Seven means call me. Now you're paying, sit down—let me talk about your aunt."*
+- **Target Audience:** Young Ethiopians living away from home (`9:16` vertical for Telegram, TikTok, Instagram Reels, WhatsApp) and parents/relatives (`16:9` horizontal for YouTube/family viewing) who instantly recognize missed-call codes as a quiet language of care.
+- **Intended Impact:** Immediate laughter of recognition followed by warmth—the kind of story a viewer immediately forwards to their mother or sibling.
 
 ---
 
-## 2. What I Learned From My Audience (And What Changed)
-*Before generating pictures or video, I prototyped the story audio-first as an `85s` black-screen Radio Cut (`outputs/radio_cut.mp4`) and tested both TTS models directly:*
+## 2. What I Learned From Prototyping & Audience Testing
+*Before generating images or video, I prototyped the story audio-first as an `85s` black-screen Radio Cut ([`outputs/radio_cut.mp4`](outputs/radio_cut.mp4)) and audited Amharic cadence and phrasing:*
 
 1. **Voice & Colloquial Phrasing Changes:**
-   - Comparing **Addis AI (`Addis Voices 2`)** vs. **Gemini `gemini-3.8-flash-tts`** side-by-side in Amharic (`shot_01`, `shot_04`, `shot_10`), Gemini sounded noticeably more conversational and natural to native ears, prompting a provider switch in `storyboard.json` (`addis_ai` retained as automatic fallback).
-   - Reviewing `shot_08` led to editing `"ወይስ አክስቴ ልትኖርብን መጣች?"` to the more natural `"ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?"`—demonstrating our SHA-256 cache (`regenerated=1, cached=9`).
-2. **Audience Test 1 & Test 2 Summary:**
-   - **Test 1 (Radio Cut, >= 3 listeners):** `[Insert exact listener reactions and storyboard changes from DESIGN.md after running Test 1]`
-   - **Test 2 (Near-Final Cut, >= 3 listeners):** `[Insert exact visual/subtitle/audio feedback and final tweaks from DESIGN.md after running Test 2]`
+   - Listening side-by-side in Amharic across **Addis AI (`Addis Voices 2`)** and **Gemini `gemini-3.8-flash-tts`** (`shot_01`, `shot_04`, `shot_10`), Gemini sounded noticeably more conversational and natural, prompting a switch to `gemini` as primary narrator while keeping `addis_ai` as automatic fallback.
+   - Reviewing `shot_08` led to editing `"ወይስ አክስቴ ልትኖርብን መጣች?"` to the more natural `"ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?"`. Re-running the pipeline verified SHA-256 incremental caching: **`regenerated=1 cached=9`** (`90%` cache hit).
+2. **Audience Feedback (`DESIGN.md` Test 1 & Test 2):**
+   - **Test 1 (Radio Cut, >= 3 listeners):** `[Pending: insert real listener reactions and storyboard adjustments from DESIGN.md]`
+   - **Test 2 (Near-Final Cut, >= 3 listeners):** `[Pending: insert real visual/subtitle/audio feedback and final adjustments from DESIGN.md]`
 
 ---
 
-## 3. The Hardest Problem and How I Solved It
-Two interlocking engineering problems posed the biggest threat to reliability and visual quality:
+## 3. Hardest Engineering Problems & How I Solved Them
 
-1. **Dual-Aspect Continuity & Visual Artifacts Across 10 Shots:**
-   - *Problem:* Generating 10 keyframes independently risks character drift (the student changing clothes or age between shots), physics hallucinations (a floating coffee cup and mid-air pour stream in `shot_10`, a corded lamp-phone in `shot_03`), and **forehead clipping** when center-cropping `1024x1024` portraits to `16:9` (`shot_10` eyes sliced off).
-   - *Solution:* I generated two locked turnaround character sheets (`outputs/refs/mother.png`, `son.png`) first and passed them via `image_0`/`image_1` conditioning to `@cf/black-forest-labs/flux-2-klein-4b`, hashing the reference file bytes into each shot's cache key. After inspecting every frame, I fixed physics/age prompts selectively (regenerating only 3 shots, then 1 shot, while keeping 6–9 cached) and added an upper-third `y_bias=0.22` horizontal crop + `renderer_version` cache invalidation in `pipeline/shots.py`.
-2. **Unreliable Free-Tier APIs, Colab `12.7 GB` RAM OOM & Short-Clip Adaptation:**
-   - *Problem:* Live `gemini-3.8/3.7/3.6/3.5-flash` endpoints threw `503 UNAVAILABLE`, `gemini-2.5-flash` returned `404 NOT_FOUND` (retired), `gemini-3.8-flash-tts` throttled mid-run, Colab T4 broke `ACE-Step-1.5` (`flash-attn`, Python `3.13.16`, `key` -> `keyscale`), and `Wan2.2-TI2V-5B` crashed Colab's `12.7 GB` system RAM during shard loading (`Loading checkpoint shards: 5/5`).
-   - *Solution:* Built multi-model fallback chains (`TEXT_MODEL_CHAIN` -> `gemini-3.5-flash-lite`; `3.8-flash-tts` -> `3.8-flash-lite-tts` -> `addis_ai`), patched `ACE-Step-1.5` to finish 3 score tracks in `28.09s`, pivoted hero video generation (`shot_01`, `shot_10`) to Hugging Face ZeroGPU (`prithivMLmods/Wan2.2-Fast`), and engineered slow-motion + palindrome adaptation in `pipeline/shots.py` so `3.56s` clips fill `6.5s` and `9.5s` shots without awkward freezes while keeping Ken Burns fallback for the remaining 8 shots.
+### A. Visual Identity, Physics Artifacts & Dual-Aspect Headroom Across 10 Shots
+- **Problem:** Independent keyframe prompts caused character drift (`shot_01` turned a 22-year-old student into a young boy), impossible props (`shot_03` wired a corded telephone handset to a desk lamp), and broken physics (`shot_10` floated a coffee cup in mid-air beside the *jebena*). Worse, center-cropping `1024x1024` squares to `16:9` sliced Mother's eyes and forehead off in `shot_10`, and fixing `pipeline/shots.py` initially hit a **stale cache** (`cached=20`) because the hash only watched `storyboard.json`.
+- **Solution:**
+  1. Generated two turnaround sheets ([`outputs/refs/mother.png`](outputs/refs/mother.png), [`outputs/refs/son.png`](outputs/refs/son.png)) first and passed them via multipart `image_0..image_3` conditioning to `@cf/black-forest-labs/flux-2-klein-4b`, hashing the reference file bytes into each shot's cache key ([`pipeline/cache.py`](pipeline/cache.py)).
+  2. Audited every frame visually and repaired only affected shots (`shot_01`, `shot_03`, `shot_10`, keeping 6–9 cached).
+  3. Added upper-third `16:9` crop weighting (`y_bias=0.22`), `1.08x` max Ken Burns zoom, and `"renderer_version": "v2_headroom_22"` to [`pipeline/shots.py`](pipeline/shots.py) so FFmpeg filter edits deterministically invalidate stale clips.
+
+### B. Free-Tier API Failures, Colab `12.7 GB` RAM OOM & Short-Clip Motion Adaptation
+- **Problem:** Under free-tier load, `gemini-3.8/3.7/3.6/3.5-flash` returned `503 UNAVAILABLE`, `gemini-2.5-flash` returned `404 NOT_FOUND` (retired), `gemini-3.8-flash-tts` throttled mid-run on shots `05/09/10`, Colab T4 broke `ACE-Step-1.5` (`flash-attn` build failure, Python `3.13.16` restriction, `key` renamed to `keyscale`), and loading `Wan2.2-TI2V-5B-Diffusers` crashed Colab's `12.7 GB` system RAM during checkpoint shard loading (`5/5`).
+- **Solution:**
+  1. Implemented multi-model fallback chains in [`pipeline/script.py`](pipeline/script.py) (`gemini-3.5-flash-lite` succeeded in `3,134.8 ms`) and [`pipeline/narration.py`](pipeline/narration.py) (`3.8-flash-tts` -> `3.8-flash-lite-tts` -> `addis_ai`).
+  2. Stripped `flash-attn` and `--ignore-requires-python` in [`notebooks/colab_t4_heritage_gpu.ipynb`](notebooks/colab_t4_heritage_gpu.ipynb), generating 3 `ACE-Step 1.5` scores in **`28.09s` (`0.468 GPU min`)** and locking `cand_01.wav`.
+  3. Pivoted hero video generation (`shot_01`, `shot_10`) to Hugging Face ZeroGPU (`prithivMLmods/Wan2.2-Fast`), upgrading `_adapt_wan22_clip` in [`pipeline/shots.py`](pipeline/shots.py) with `setpts` slow-motion (`<=1.95x`) and seamless palindrome reversal (`>1.95x`) so `3.56s` clips fit `6.5s` and `9.5s` shots without awkward still-frame freezes while Ken Burns cleanly covers `shots 02–09`.
 
 ---
 
 ## 4. Suggested Practices Tested Honestly
 
-### Practice That Beat My Instinct: **Audio-First Radio Cut + Visual Inspection Before Animating**
-- *Initial instinct:* Jump straight into generating images and video clips as soon as the script existed.
-- *What happened:* Building the `85s` black-screen Radio Cut first forced measured WAV durations (`compute_timeline`) to dictate shot lengths—preventing clipped Amharic narration (`8.7s–9.2s` lines would have overflowed fixed `6s` clips)—and allowed editing `shot_08` and swapping TTS providers for `$0` before generating a single image. Similarly, inspecting every still keyframe before video animation caught age drift (`shot_01`), a corded lamp-phone (`shot_03`), and floating-cup physics (`shot_10`) cheaply.
+### Practice That Beat My Instinct: **Audio-First Radio Cut + Frame Inspection Before Video**
+- *Initial instinct:* Start rendering keyframes and motion clips as soon as the script is written.
+- *Evidence:* Prototyping `radio_cut.mp4` first forced **measured WAV duration timing** (`compute_timeline`) rather than fixed `6s` guesses—preventing clipped Amharic narration on `8.7s–9.2s` lines—and let me swap TTS providers and revise `shot_08` at zero image/video cost. Inspecting every `FLUX.2` still before animating similarly caught age drift, lamp-phone artifacts, and floating cups while edits cost 1–3 image calls instead of full video passes.
 
-### Practice That Did NOT Work as Expected: **Expecting Default Local-Culture Instrument & Language Fidelity From Prompts Alone**
-- *Initial expectation:* Prompting `"Ethiopian acoustic krar ... tizita"` in ACE-Step 1.5 and assuming Addis AI would automatically beat Gemini TTS on Amharic storytelling.
-- *Evidence:* Both instincts flipped under empirical testing:
-  1. In `ACE-Step 1.5`, pairing `"nylon guitar"` and `"D minor"` caused all three T4 candidates (`cand_01`–`cand_03`) to sound like **Western classical acoustic guitar**, completely masking the Ethiopian *krar* prompt.
-  2. On Amharic narration, native ear listening showed **Gemini `3.8-flash-tts`** sounded warmer and more natural for storytelling (`shot_01`) than Addis AI, whereas on **Afaan Oromo** (`EXP-04`), Gemini slowed down awkwardly (`12.95s` vs. Addis AI's `8.73s` on `shot_04`). Prompting and provider assumptions must always be verified by ear.
+### Practice That Did Not Work as Expected: **Assuming Cultural Timbre & Language Fidelity From Prompts Alone**
+- *Initial expectation:* Prompting `"Ethiopian acoustic krar ... tizita"` in `ACE-Step 1.5` would yield *krar* timbre, and Ethiopian-specialist `Addis Voices 2` would beat Gemini TTS on Amharic storytelling.
+- *Evidence:* Both instincts failed empirical listening. Pairing `"nylon guitar"` and `"D minor"` with `"krar"` pushed all three `ACE-Step 1.5` outputs (`cand_01`–`cand_03`) toward Western classical guitar. Meanwhile, native listening showed Gemini `3.8-flash-tts` was more conversational on Amharic (`shot_01`), whereas Afaan Oromo (`EXP-04`) reversed the advantage cleanly.
 
 ---
 
-## 5. Raising the Ceiling: Cross-Provider & Multi-Language TTS Study (Amharic + Afaan Oromo)
-Rather than locking into a single TTS API, I engineered `pipeline/narration.py` and `pipeline/benchmark_tts.py` to support **per-speaker provider routing** (`gemini` vs. `addis_ai`) and systematically benchmarked both providers across **Amharic (`am`)** and **Afaan Oromo (`om`)**:
-- **Amharic (`am`):** Gemini `3.8-flash-tts` was faster (`5.81s` avg vs. `8.38s` on Addis AI across benchmarked/full calls), `$0.00` vs. `4.17 ETB`, and preferred by ear for conversational storytelling.
-- **Afaan Oromo (`om`):** Translating via `gemini-3.5-flash-lite` and running both TTS models revealed a striking divergence on `shot_04`: Addis AI (`om-bikila`) delivered crisp `8.73s` audio (`1.17 ETB`), while Gemini (`om-ET`) stretched the identical line to **`12.95s`** (+48% duration).
-- **Insight:** Global frontier TTS models now excel in higher-resource Ethiopian languages like Amharic, while specialist local platforms (`Addis AI`) retain a clear cadence advantage on lower-resource Latin-orthography languages like Afaan Oromo.
+## 5. Raising the Ceiling: Cross-Provider Amharic (`am`) & Afaan Oromo (`om`) Study
+To avoid single-provider bias across Ethiopian languages, [`pipeline/narration.py`](pipeline/narration.py) supports per-speaker provider overrides and [`pipeline/benchmark_tts.py`](pipeline/benchmark_tts.py) benchmarked both engines on identical translated text ([`outputs/benchmarks/tts_benchmark.json`](outputs/benchmarks/tts_benchmark.json)):
+
+| Shot | Language | Addis AI (`addis-voices-2`) Duration / Latency / Cost | Gemini (`3.8-flash-tts`) Duration / Latency / Cost | Observation |
+|---|---|---|---|---|
+| `shot_01` | Amharic (`am`) | `~5.0s` avg across 10-shot run (`8,384 ms` avg) | `6.25s` · `5,433.2 ms` · `$0.00` | Gemini sounded noticeably more natural for storytelling |
+| `shot_04` | Amharic (`am`) | — | `9.72s` · `6,083.8 ms` · `$0.00` | Exceeds `8s` shot guess -> justifies WAV-driven timing |
+| `shot_01` | Afaan Oromo (`om`) | `3.68s` · `6,568.3 ms` · `0.4167 ETB` | `4.26s` · `3,975.1 ms` · `$0.00` | Slightly tighter cadence on Addis AI (`+15.8%` longer on Gemini) |
+| `shot_04` | Afaan Oromo (`om`) | **`8.73s`** · `6,848.4 ms` · `1.1667 ETB` | **`12.95s`** · `8,550.5 ms` · `$0.00` | **Gemini stretched Qubee Oromo pacing by +48%** |
+| `shot_10` | Afaan Oromo (`om`) | `8.92s` · `7,486.3 ms` · `1.0833 ETB` | `10.58s` · `9,866.0 ms` · `$0.00` | Addis AI held natural pace and finished `2.4s` faster |
+
+**Engineering takeaway:** Global frontier models (`gemini-3.8-flash-tts`) are competitive or stronger on higher-resource Ethiopian languages like Amharic (`$0.00`), while specialist local engines (`Addis Voices 2`, `5 ETB/min`) preserve significantly tighter prosody on lower-resource Latin-orthography languages like Afaan Oromo (`om`).
 
 ---
 
-## 6. What I Would Build Next
-1. **True Wan 2.2 TI2V-5B Hero Shots & Isolated Krar Audio Test:** Finish running `shots 01, 02, 06, 10` through `Wan2.2-TI2V-5B-Diffusers` on T4 (`enable_sequential_cpu_offload()`) and test an isolated `"Ethiopian krar, no guitar, no orchestra"` ACE-Step 1.5 run (`keyscale=''`).
-2. **Multi-Language Batch Export (`--lang om | ti | am`):** Extend `storyboard.json` + `pipeline/script.py` so one storyboard automatically renders localized Amharic, Afaan Oromo, and Tigrinya editions routed to the best-performing TTS provider per language.
-3. **Interactive Story Generator UI:** Wrap `pipeline/run.py` behind a lightweight Gradio/web form where family members can type or record a 5-sentence memory and download a finished `9:16` heritage short.
+## 6. Measured Telemetry, Cost & Ethics Summary ([`COSTS.md`](COSTS.md), [`ETHICS.md`](ETHICS.md))
+
+| Stage | Calls (`runs.jsonl`) | Total Wall Time | Measured Cost | List-Price Equivalent |
+|---|---:|---:|---:|---|
+| Script / Translation (`Gemini`) | `8` (`7` err, `1` ok) | `132.58 s` | `$0.00` | `< $0.001` |
+| Narration (`Gemini TTS` + `Addis AI` Amharic run) | `21` (`11` Gem, `10` Addis) | `256.40 s` | `4.1665 ETB` credit | `4.17 ETB` + `~$0.02` |
+| TTS Benchmark (`am` + `om`) | `9` (`6` Gem, `3` Addis) | `60.72 s` | `2.6667 ETB` credit | `2.67 ETB` + `~$0.01` |
+| Character Refs + Shot Keyframes (`FLUX.2 klein 4B`) | `16` (`2` refs, `14` shots) | `259.31 s` | `$0.00` | `~$0.12–$0.24` |
+| Music (`ACE-Step 1.5` + fallback) | `2` logged (`3` Colab runs) | `28.09 s` Colab (`0.468` T4 min) | `$0.00` | `~$0.002` |
+| Shots (`Wan2.2-Fast` ZeroGPU adapt + Ken Burns) | `44` (`4` Wan, `40` KB) | `270.11 s` CPU | `$0.00` | `~$0.05` ZeroGPU eq. |
+| **Total Across Iterations** | **`100`** | **`982.82 s` (`16.4 min`) + `0.47` T4 min** | **`$0.00` cash (`6.83 ETB` credit)** | **`~$0.30–$0.40` eq.** |
+
+- **Consent & Safety Gate:** All depicted characters and voices are 100% stylized/synthetic; zero real person's face, likeness, photograph, or voice recording was used. API secrets live exclusively in gitignored `.env`, redacted by `sanitize_params()`, and every cut ends with a 3.0s AI disclosure card.
+
+---
+
+## 7. What I Would Build Next
+1. **Isolated Krar Prompt & Dedicated A100/ZeroGPU Pass for Shots `02` & `06`:** Re-run `ACE-Step 1.5` without `"guitar"` or `"D minor"` so pure Ethiopian *krar* dominates, and generate subtle handwritten-page/ring-code hero motion on `shots 02` and `06`.
+2. **Multi-Language Flag (`--lang am | om | ti`):** Route each Ethiopian language dynamically to its empirically strongest TTS provider (`gemini` for `am`, `addis_ai` for `om`) from a single translated storyboard contract.
+3. **Interactive Story Generator UI:** Wrap `pipeline/run.py` behind a minimal web form where families input a 5-sentence memory and export a `9:16` / `16:9` short automatically.
