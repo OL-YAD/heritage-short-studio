@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from pipeline import rel_path
+
 
 def file_sha256(path: Path) -> str:
     """Compute SHA-256 hex digest of an input file for dependency hashing."""
@@ -81,7 +83,7 @@ class StageCache:
             "stage": stage,
             "item_id": item_id,
             "input_hash": input_hash,
-            "output_path": output_path.as_posix(),
+            "output_path": rel_path(output_path),
             "updated_at_utc": datetime.now(timezone.utc).isoformat(),
             "extra": extra or {},
         }

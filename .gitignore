@@ -13,7 +13,7 @@ __pycache__/
 !.env.example
 
 # Temporary caches, zip archives & intermediate audio-mixing work stems
-.cache/
+/.cache/
 tmp/
 *.zip
 outputs/_radio_work/
