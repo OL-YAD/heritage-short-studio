@@ -1,0 +1,26 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local environment overrides
+.env
+.env.*
+!.env.example
+
+# Temporary caches, zip archives & intermediate audio-mixing work stems
+.cache/
+tmp/
+*.zip
+outputs/_radio_work/
+outputs/_full_work/
+outputs/narration/_raw/
+outputs/benchmarks/_*.wav
+outputs/benchmarks/_*.mp3
+.DS_Store
+Thumbs.db
+*.log
