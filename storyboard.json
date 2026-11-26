@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "one-ring",
+    "title": "One Ring",
+    "title_local": "አንድ ጥሪ",
+    "logline": "When a student leaves home for the city, his mother turns missed-call rings into a nine-rule language of love—until seven frantic rings break the code.",
+    "language": "am",
+    "language_bcp47": "am-ET",
+    "target_duration_sec": 76.0,
+    "fps": 24,
+    "style_block": "Warm hand-painted Ethiopian cinema illustration, soft golden-hour sunlight, expressive gouache brushwork, subtle 35mm film grain, rich earth and cream cotton tones, consistent character design."
+  },
+  "character_refs": [
+    {
+      "id": "mother",
+      "name": "Mother (Emama)",
+      "description": "Warm expressive Ethiopian mother in her 50s with kind crinkled eyes, braided hair tucked under a white handwoven cotton netela shawl with green-and-gold tibeb border, wearing a soft cream dress.",
+      "prompt": "Character reference turnaround sheet on neutral warm parchment background: front view, three-quarter view, and warm smiling close-up of a kind Ethiopian mother in her 50s wearing a crisp white cotton netela shawl with green-and-gold tibeb border over a cream dress, braided hair, expressive warm eyes.",
+      "seed": 4201,
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "son",
+      "name": "Son (Dawit)",
+      "description": "Young Ethiopian university student in his early 20s with short curly black hair, slight earnest smile, wearing an olive cotton overshirt over a white t-shirt and carrying a worn canvas backpack.",
+      "prompt": "Character reference turnaround sheet on neutral warm parchment background: front view, three-quarter view, and expressive close-up of a young Ethiopian male student in his early 20s with short curly black hair, warm brown skin, wearing an olive cotton overshirt over a white t-shirt.",
+      "seed": 4202,
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "audio": {
+    "narration_provider": "gemini",
+    "narration_fallback_provider": "addis_ai",
+    "voices": {
+      "narrator": {
+        "addis_voice_id": "am-yohanes-calm",
+        "gemini_voice_name": "Charon",
+        "style_instruction": "Warm, intimate, conversational Ethiopian storyteller with gentle comedic timing and unhurried clarity.",
+        "speed": 1.0
+      },
+      "mother": {
+        "addis_voice_id": "am-meron",
+        "gemini_voice_name": "Aoede",
+        "style_instruction": "Calm, affectionate Ethiopian mother voice, unhurried and quietly playful at the ending.",
+        "speed": 0.98
+      }
+    },
+    "music_cue": {
+      "caption": "warm Ethiopian acoustic krar and gentle nylon guitar underscore, subtle nostalgic tizita pentatonic melody, intimate, no vocals, instrumental",
+      "bpm": 78,
+      "key": "D minor",
+      "duration_sec": 85,
+      "seed": 2026,
+      "selected_candidate": "cand_01",
+      "spotting_notes": [
+        "00:00-00:38 Gentle warm krar & acoustic guitar under departure and rules 1-3",
+        "00:38-00:54 Slightly faster plucked rhythm as the 9 rules and 7-ring panic rise",
+        "00:54-01:15 Pause/duck cleanly on dial tone, then return warmly as mother pours coffee"
+      ]
+    }
+  },
+  "subtitles": {
+    "language": "en",
+    "max_lines": 2,
+    "max_chars_per_line": 42
+  },
+  "end_card": {
+    "duration_sec": 3.0,
+    "title": "One Ring  |  አንድ ጥሪ",
+    "disclosure_text": "Narration: Gemini TTS & Addis AI\nVisuals: FLUX.2 & Wan 2.2  |  Score: ACE-Step 1.5",
+    "credits": "Directed & Orchestrated by Olyad Temesgen"
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01",
+      "beat": "Departure",
+      "reason": "Establish the emotional bond at the doorstep before leaving for the city.",
+      "shot_size": "wide",
+      "characters": [
+        "mother",
+        "son"
+      ],
+      "duration_sec": 6.5,
+      "speaker": "narrator",
+      "narration_am": "ከቤት ተነስቼ ወደ ከተማ ስሄድ፣ እናቴ አንድ ስልክ ሰጠችኝና እንዲህ አለችኝ።",
+      "subtitle_en": "When I left home for the city,\nmy mother handed me a phone.",
+      "image_prompt": "Wide establishing shot of a sunlit Ethiopian countryside doorway at golden hour, an Ethiopian mother in a white netela shawl gently placing a small classic black keypad mobile phone into the hands of her tall 22-year-old university student son (same adult face and height as image_1) wearing an olive overshirt and backpack.",
+      "motion_prompt": "Gentle subtle camera push-in toward the doorway, morning breeze softly swaying the mother's white shawl.",
+      "motion_backend": "wan22",
+      "ken_burns_preset": "zoom_in",
+      "sfx_cue": "none",
+      "seed": 1012,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_02",
+      "beat": "Rule One",
+      "reason": "Introduce the mother's voice and the foundational rule: one ring means alive.",
+      "shot_size": "medium_close_up",
+      "characters": [
+        "mother"
+      ],
+      "duration_sec": 7.5,
+      "speaker": "mother",
+      "narration_am": "አትደውል፤ ጥሪ ብቻ አድርግ። መደወል ብር ይጨርሳል። አንድ ጥሪ ማለት በሕይወት አለህ ማለት ነው።",
+      "subtitle_en": "\"Don't call. Just ring. Calls cost money.\nOne ring means you're alive.\"",
+      "image_prompt": "Medium close-up of the Ethiopian mother in her white netela shawl smiling warmly with raised index finger showing one ring, soft morning window light behind her in a cozy home.",
+      "motion_prompt": "Mother gently nods while speaking warmly, soft natural blink, camera holds steady with subtle breathing drift.",
+      "motion_backend": "wan22",
+      "ken_burns_preset": "static_breathe",
+      "sfx_cue": "none",
+      "seed": 1022,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_03",
+      "beat": "Evening Habit",
+      "reason": "Show the calm daily ritual in the city room and plant the single-ring audio motif.",
+      "shot_size": "medium",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 6.5,
+      "speaker": "narrator",
+      "narration_am": "ስለዚህ በየምሽቱ አንድ ጊዜ ብቻ እጠራ ነበር። ፍጹም የሆነ ሥርዓት ነበር።",
+      "subtitle_en": "So I rang once every evening.\nIt was a perfect system.",
+      "image_prompt": "Medium shot of the 22-year-old Ethiopian university student sitting at a clean wooden desk in a modest warm-lit city room, plain painted plaster wall behind him, one small desk lamp beside a closed textbook, smiling peacefully while holding a small cordless black keypad mobile phone in his hand.",
+      "motion_prompt": "Soft warm lamp flicker, student gently tilts his head with a quiet smile, slow gentle pan right.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "pan_right",
+      "sfx_cue": "ring_1",
+      "seed": 1034,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_04",
+      "beat": "Rules Two and Three",
+      "reason": "Escalate the comedic rulebook with mother's food check and visiting aunt.",
+      "shot_size": "medium",
+      "characters": [
+        "mother"
+      ],
+      "duration_sec": 9.0,
+      "speaker": "narrator",
+      "narration_am": "ከዚያ ሌላ ሕግ ጨመረች። ሁለት ጥሪ፣ ምግብ በልተሃል? ሦስት ጥሪ ደግሞ፣ አክስትህ መጥታለች፣ ሩቅ መሆንህ እድለኛ ነህ!",
+      "subtitle_en": "Two rings: \"Have you eaten?\" Three rings:\n\"Your aunt's here. Be glad you're far!\"",
+      "image_prompt": "Medium warm shot of the Ethiopian mother holding her phone in the kitchen while glancing sideways playfully toward a doorway shadow of a dramatic chattering aunt silhouette, warm sunlight.",
+      "motion_prompt": "Playful gentle camera tilt up, soft steam rising quietly from a clay pot in the background.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "tilt_up",
+      "sfx_cue": "ring_2",
+      "seed": 1044,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_05",
+      "beat": "The Nine-Rule Notebook",
+      "reason": "Visualize the absurdity of nine missed-call rules outnumbering university exam notes.",
+      "shot_size": "insert",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 8.0,
+      "speaker": "narrator",
+      "narration_am": "ብዙም ሳይቆይ ዘጠኝ ሕጎች ሆኑ። አራት፣ አምስት፣ አንድ ከሁለት። ለፈተና እንኳን ይህን ያህል ማስታወሻ አልጻፍኩም።",
+      "subtitle_en": "Soon there were nine rules.\nI studied for exams with fewer notes.",
+      "image_prompt": "Close overhead insert shot of the young Ethiopian student's hands writing a numbered list 1 to 9 with tally marks and phone icons inside an open spiral notebook beside textbooks and a small keypad phone on a wooden desk.",
+      "motion_prompt": "Slow gentle camera zoom in over the crowded notebook pages as sunlight shifts across the desk.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "zoom_in",
+      "sfx_cue": "ring_3",
+      "seed": 1055,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_06",
+      "beat": "Seven Rings",
+      "reason": "Break the steady rhythm abruptly when seven rapid rings arrive mid-afternoon.",
+      "shot_size": "close_up",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 6.5,
+      "speaker": "narrator",
+      "narration_am": "አንድ ሥራ የበዛበት ከሰዓት በኋላ፣ ስልኬ ሰባት ጊዜ ጮኸ። ሰባት!",
+      "subtitle_en": "One busy afternoon, my phone rang\nseven times. Seven!",
+      "image_prompt": "Dramatic close-up of the young Ethiopian student wide-eyed in disbelief staring down at a glowing classic mobile phone screen vibrating in his hand in a bright afternoon study room.",
+      "motion_prompt": "Quick subtle push-in on his startled expression as the phone glows in his hand.",
+      "motion_backend": "wan22",
+      "ken_burns_preset": "zoom_in",
+      "sfx_cue": "ring_7",
+      "seed": 1066,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_07",
+      "beat": "Missing Page Seven",
+      "reason": "Create crisp comic suspense when rule number seven is literally missing from the notes.",
+      "shot_size": "insert",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 6.0,
+      "speaker": "narrator",
+      "narration_am": "ማስታወሻዬን አገላበጥኩ። ቁጥር ሰባት ያለበት ገጽ ተቀድዶ የለም!",
+      "subtitle_en": "I checked my notes.\nThe page with number seven was missing.",
+      "image_prompt": "Tight insert shot of hands frantically flipping open the spiral notebook showing rules 1 through 6 and a jagged torn paper stub where page 7 used to be, dramatic afternoon shadows.",
+      "motion_prompt": "Gentle camera pan left across the torn notebook edge, subtle paper flutter.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "pan_left",
+      "sfx_cue": "none",
+      "seed": 1077,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_08",
+      "beat": "Disaster Imagination",
+      "reason": "Deliver the rapid comedic escalation of worst-case village possibilities.",
+      "shot_size": "medium_close_up",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 7.0,
+      "speaker": "narrator",
+      "narration_am": "ሰርግ ይሆን? ፍየሏ ጠፋች ይሆን? ወይስ አክስቴ እኛ ጋር ልትኖር መጣች?",
+      "subtitle_en": "Was someone getting married? Had the goat\nescaped? Was my aunt moving in?",
+      "image_prompt": "Medium close-up of the young Ethiopian student pacing with both hands on his head in comic panic, with faint dreamy storybook thought clouds behind him showing a runaway goat and a suitcase.",
+      "motion_prompt": "Slight energetic camera zoom out capturing his comic panic.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "zoom_out",
+      "sfx_cue": "none",
+      "seed": 1088,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_09",
+      "beat": "The Unthinkable Call",
+      "reason": "Mark the turning point where he breaks the airtime rule and dials back.",
+      "shot_size": "close_up",
+      "characters": [
+        "son"
+      ],
+      "duration_sec": 7.5,
+      "speaker": "narrator",
+      "narration_am": "በድንጋጤ የማይታሰበውን አደረግኩ። ደወልኩ። እናቴም ምን ተፈጠረ አለችኝ። ሰባት ምን ማለት ነው አልኳት።",
+      "subtitle_en": "I panicked and called. \"What happened?\"\n\"You rang seven times. What is seven?\"",
+      "image_prompt": "Close-up of the young Ethiopian student holding the small phone tightly to his ear with tense worried eyebrows near a sunlit window.",
+      "motion_prompt": "Slow deliberate camera push-in on his worried eyes as he waits on the line.",
+      "motion_backend": "ken_burns",
+      "ken_burns_preset": "zoom_in",
+      "sfx_cue": "dial_call",
+      "seed": 1099,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    },
+    {
+      "shot_id": "shot_10",
+      "beat": "Coffee and Punchline",
+      "reason": "Land the warm comedic reveal as mother calmly pours jebena coffee and delivers the twist.",
+      "shot_size": "medium",
+      "characters": [
+        "mother"
+      ],
+      "duration_sec": 9.5,
+      "speaker": "mother",
+      "narration_am": "ሰባት ማለት ደውልልኝ ማለት ነው። አሁንማ ገንዘብህን ከፍለሃልና ቁጭ በል፤ ስለ አክስትህ ልንገርህ።",
+      "subtitle_en": "\"Seven means call me. Now you're paying,\nsit down—let me talk about your aunt.\"",
+      "image_prompt": "Warm medium shot of the Ethiopian mother sitting serenely in her sunlit living room, holding a small mobile phone to her ear with her left hand and holding a warm white finjal cup of steaming dark coffee in her right hand, a classic round black clay Ethiopian jebena pot resting cleanly on a woven tray on the low wooden coffee table in front of her, gentle knowing amused smile.",
+      "motion_prompt": "Soft wisps of steam rising gently from the coffee cup, mother calmly lowers the cup slightly with a warm knowing smile, gentle zoom out.",
+      "motion_backend": "wan22",
+      "ken_burns_preset": "zoom_out",
+      "sfx_cue": "coffee_pour",
+      "seed": 1113,
+      "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b"
+    }
+  ]
+}
