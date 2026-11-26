@@ -1,0 +1,93 @@
+{
+  "om_lines": [
+    "Yeroo magaalaaf manaa baatu haati tiyya bilbila na kennite.",
+    "Yeroo lama yoo bilbile — \"Nyaatteettaa?\" jechuudha; yeroo sadi yoo bilbile immoo — \"Adeettiin kee dhufteetti; baay'ee kan gammaddu fagootti jiraachuun keeti\" jechuudha.",
+    "\"Gaafa torba bilbile garuu — 'anaaf bilbili' jechuudha. Amma immoo baasii kan kafaltu atuma taatee, achuma taa'ii waa'ee adeettii keetii tokko sin haasaafsiisuu.\" "
+  ],
+  "results": [
+    {
+      "shot_id": "shot_01",
+      "lang": "am",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 5433.2,
+      "duration_sec": 6.25,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_04",
+      "lang": "am",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 6083.8,
+      "duration_sec": 9.72,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_10",
+      "lang": "am",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 5914.2,
+      "duration_sec": 6.51,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_01",
+      "lang": "om",
+      "provider": "addis_ai",
+      "model": "addis-voices-2",
+      "latency_ms": 6568.3,
+      "duration_sec": 3.68,
+      "cost_etb": 0.4167,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_01",
+      "lang": "om",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 3975.1,
+      "duration_sec": 4.26,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_04",
+      "lang": "om",
+      "provider": "addis_ai",
+      "model": "addis-voices-2",
+      "latency_ms": 6848.4,
+      "duration_sec": 8.73,
+      "cost_etb": 1.1667,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_04",
+      "lang": "om",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 8550.5,
+      "duration_sec": 12.95,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_10",
+      "lang": "om",
+      "provider": "addis_ai",
+      "model": "addis-voices-2",
+      "latency_ms": 7486.3,
+      "duration_sec": 8.92,
+      "cost_etb": 1.0833,
+      "status": "success"
+    },
+    {
+      "shot_id": "shot_10",
+      "lang": "om",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "latency_ms": 9866.0,
+      "duration_sec": 10.58,
+      "status": "success"
+    }
+  ]
+}
