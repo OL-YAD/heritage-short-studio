@@ -1,0 +1,11 @@
+{
+  "stage": "shots",
+  "item_id": "shot_01_9x16",
+  "input_hash": "d63d3eaf3b4cc4a80a4ad3b9b09c3091ead94043600eb4a0505bd8636df8d3ba",
+  "output_path": "outputs/shots/shot_01_9x16.mp4",
+  "updated_at_utc": "2026-11-26T17:46:28.867374+00:00",
+  "extra": {
+    "backend": "wan22",
+    "duration_sec": 6.5
+  }
+}

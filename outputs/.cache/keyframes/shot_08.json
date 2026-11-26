@@ -1,0 +1,13 @@
+{
+  "stage": "keyframes",
+  "item_id": "shot_08",
+  "input_hash": "3524f17a7d872af63bfda6eaba3c12e9cd9b57a1aa162343076105ac144c6de5",
+  "output_path": "outputs/keyframes/shot_08.png",
+  "updated_at_utc": "2026-11-26T14:02:13.876863+00:00",
+  "extra": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "refs": [
+      "son"
+    ]
+  }
+}

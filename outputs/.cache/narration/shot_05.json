@@ -1,0 +1,13 @@
+{
+  "stage": "narration",
+  "item_id": "shot_05",
+  "input_hash": "34a75769d2963c2aef614cb975b8e6303ec2d49f9f304f3e9a4677b4c824eb68",
+  "output_path": "outputs/narration/shot_05.wav",
+  "updated_at_utc": "2026-11-26T13:31:25.742810+00:00",
+  "extra": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "duration_sec": 7.58,
+    "cost_etb": 0.0
+  }
+}

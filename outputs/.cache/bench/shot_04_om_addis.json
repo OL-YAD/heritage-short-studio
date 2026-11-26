@@ -1,0 +1,11 @@
+{
+  "stage": "bench",
+  "item_id": "shot_04_om_addis",
+  "input_hash": "40b7ef2552f3008e86632dc831f15385d84ce61b7519b31e60dff802f13b8077",
+  "output_path": "outputs/benchmarks/shot_04_om_addis.wav",
+  "updated_at_utc": "2026-11-26T13:14:27.391195+00:00",
+  "extra": {
+    "duration_sec": 8.73,
+    "cost_etb": 1.1667
+  }
+}

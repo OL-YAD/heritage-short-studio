@@ -1,0 +1,11 @@
+{
+  "stage": "music",
+  "item_id": "selected_score",
+  "input_hash": "64c8e0e55364da49af0fd641dd78086868bb93a69beff2972663fa4564e07b20",
+  "output_path": "outputs/music/selected_score.wav",
+  "updated_at_utc": "2026-11-26T15:30:19.204583+00:00",
+  "extra": {
+    "source": "acestep_1_5",
+    "duration_sec": 85.0
+  }
+}

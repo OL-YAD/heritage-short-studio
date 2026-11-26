@@ -1,0 +1,11 @@
+{
+  "stage": "bench",
+  "item_id": "shot_01_am_gemini",
+  "input_hash": "feb79509c13389435a316e87128f98287b6ce8e3514e939e76648cf7804737bf",
+  "output_path": "outputs/benchmarks/shot_01_am_gemini.wav",
+  "updated_at_utc": "2026-11-26T13:13:57.985499+00:00",
+  "extra": {
+    "duration_sec": 6.25,
+    "latency_ms": 5433.167299997876
+  }
+}

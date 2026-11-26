@@ -1,0 +1,10 @@
+{
+  "stage": "bench",
+  "item_id": "shot_10_om_gemini",
+  "input_hash": "c9df019aa2d48c0efcbb92062c5756c0ca50e01bce758d3240a3e40f3b572102",
+  "output_path": "outputs/benchmarks/shot_10_om_gemini.wav",
+  "updated_at_utc": "2026-11-26T13:14:53.307259+00:00",
+  "extra": {
+    "duration_sec": 10.58
+  }
+}

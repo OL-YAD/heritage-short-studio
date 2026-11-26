@@ -1,0 +1,11 @@
+{
+  "stage": "shots",
+  "item_id": "shot_03_9x16",
+  "input_hash": "6e752814d3281daa67eb2daa15e87a579127905c4188f1c920f22328452042f8",
+  "output_path": "outputs/shots/shot_03_9x16.mp4",
+  "updated_at_utc": "2026-11-26T14:16:41.212372+00:00",
+  "extra": {
+    "backend": "ken_burns",
+    "duration_sec": 7.49
+  }
+}

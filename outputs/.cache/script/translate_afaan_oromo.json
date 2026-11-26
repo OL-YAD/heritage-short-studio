@@ -1,0 +1,8 @@
+{
+  "stage": "script",
+  "item_id": "translate_afaan_oromo",
+  "input_hash": "4e1b7bc5b98962553078dc59ab78f61c93e5b600d70da017014926961afc9f52",
+  "output_path": "outputs/benchmarks/sample_om_translation.json",
+  "updated_at_utc": "2026-11-26T13:13:52.548550+00:00",
+  "extra": {}
+}
