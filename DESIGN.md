@@ -10,7 +10,7 @@ A warm, funny, true-to-life Ethiopian family memory about leaving home for the c
 2. **Secondary Audience:** Parents and older relatives (watching together or on YouTube/WhatsApp horizontal `16:9`) who instantly recognize missed-call ("flashing") codes as a quiet language of care.
 
 ### Core Intent
-When the 75-second film ends, the viewer should **laugh out loud with recognition, feel a sudden warmth in their chest, and send it to their mother or sibling saying "this is literally us."**
+When the 85-second film ends, the viewer should **laugh out loud with recognition, feel a sudden warmth in their chest, and send it to their mother or sibling saying "this is literally us."**
 
 ---
 

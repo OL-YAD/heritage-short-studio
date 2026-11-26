@@ -29,6 +29,6 @@
 ---
 
 ## 3. AI Labelling, Provenance & Privacy Plan
-1. **End Card Disclosure:** Every exported cut (`9:16` and `16:9`) concludes with a **2.5-second visible end card** stating: *"Made with AI — Story & Creative Direction by Olyad Temesgen; Narration (Addis AI / Gemini TTS), Visuals (FLUX.2 / Wan 2.2), Score (ACE-Step 1.5)."*
+1. **End Card Disclosure:** Every exported cut (`9:16` and `16:9`) concludes with a **3.0-second visible end card** titled `"One Ring | አንድ ጥሪ"`, stating `"Narration: Gemini TTS & Addis AI / Visuals: FLUX.2 & Wan 2.2 | Score: ACE-Step 1.5"` and `"Directed & Orchestrated by Olyad Temesgen"`.
 2. **Platform Disclosure:** When publishing on YouTube / TikTok / Instagram / LinkedIn, the platform's **AI-generated / altered content toggle** will be switched ON, and the post text explicitly credits the AI workflow.
 3. **Provenance & Secrets Hygiene:** No SynthID/metadata stripping filters are forced unnecessarily; `.env` credentials are strictly excluded via `.gitignore` and redacted in `runs.jsonl`.

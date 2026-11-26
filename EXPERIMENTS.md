@@ -52,7 +52,7 @@ Structured hypothesis -> change -> measured result log across narration, visual 
 ### EXP-10: Two-Pass EBU R128 Loudness + Sidechain Ducking + Procedural Ring Motifs
 - **Hypothesis:** Layering discrete procedural phone-ring cues (`ring_1`, `ring_2`, `ring_3`, `ring_7`), keypad dial tone, and coffee pour SFX with FFmpeg `sidechaincompress` (`threshold=0.02`, `ratio=6`, `attack=250ms`, `release=1200ms`) and 2-pass `-14 LUFS` `loudnorm` yields clear narration without manual DAW mixing.
 - **Change:** Built deterministic stem mixer in `pipeline/assemble.py` (`build_soundtrack_mix`) + `pipeline/audio_fx.py`.
-- **Result:** Produced balanced `radio_cut.mp4`, `film_9x16.mp4` (`30.1 MB -> 29.1 MB`), and `film_16x9.mp4` (`22.8 MB`) cleanly at `-14 LUFS / -1 dBTP` where voice remains crisp above both SFX motifs and underscore.
+- **Result:** Produced balanced `radio_cut.mp4` (`2.31 MiB`), `film_9x16.mp4` (`28.31 MiB` / `29.69 MB`), and `film_16x9.mp4` (`28.53 MiB` / `29.91 MB`) cleanly at `-14 LUFS / -1 dBTP` where voice remains crisp above both SFX motifs and underscore.
 
 ### EXP-11: ACE-Step 1.5 Score Candidate Audition (`cand_01` vs. `cand_02` vs. `cand_03`)
 - **Hypothesis:** Generating 3 instrumental *Tizita*-inspired acoustic candidates (`seeds 2026, 2127, 2228`, `78 BPM`, `D minor`, `85s`) on Colab T4 with ACE-Step 1.5 (`acestep-v15-turbo`) produces warmer acoustic texture under narration than the procedural fallback.

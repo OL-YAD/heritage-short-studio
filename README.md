@@ -57,7 +57,7 @@ Edit any single shot's `image_prompt`, `narration_am`, or `seed` in [`storyboard
 | [`pipeline/`](pipeline/) | Modular stages: `contract.py`, `cache.py`, `telemetry.py`, `script.py`, `narration.py`, `keyframes.py`, `music.py`, `shots.py`, `assemble.py`, `run.py`, `report_metrics.py` |
 | [`notebooks/`](notebooks/) | Colab T4 (`colab_t4_heritage_gpu.ipynb`) & Kaggle (`kaggle_gpu_assets.py`) GPU scripts for ACE-Step 1.5 & Wan 2.2 TI2V-5B |
 | [`runs.jsonl`](runs.jsonl) | Append-only per-call telemetry (model, sanitized params, seed, hash, latency, cost, status) |
-| [`outputs/`](outputs/) | Generated character sheets, keyframes, narration WAVs, shot clips, `radio_cut.mp4`, `film_9x16.mp4`, `film_16x9.mp4` |
+| [`outputs/`](outputs/) | Generated character sheets, keyframes, narration WAVs, `Wan2.2-Fast` hero clips, shot clips, `radio_cut.mp4`, `film_9x16.mp4`, `film_16x9.mp4`, and portable SHA-256 `.cache/` manifests |
 | [`DESIGN.md`](DESIGN.md) | Audience, intent, shot reasons, and User Test 1 & 2 records |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Stage contracts, hash-caching rules, retries, and fallback chains |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | Structured hypothesis -> change -> result experiment log |

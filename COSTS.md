@@ -1,6 +1,6 @@
 # Measured Costs & Latency Ledger (`COSTS.md`)
 
-All measurements below are computed directly from [`runs.jsonl`](runs.jsonl) via `python -m pipeline.report_metrics` (95 logged calls as of current run).
+All measurements below are computed directly from [`runs.jsonl`](runs.jsonl) via `python -m pipeline.report_metrics` (**100 logged calls** in total).
 
 ---
 
@@ -11,7 +11,8 @@ All measurements below are computed directly from [`runs.jsonl`](runs.jsonl) via
 | **Google AI Studio (Gemini API)** | `gemini-3.5-flash-lite`, `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts` | Free tier (strict RPM/RPD caps; `503` spikes under load; `gemini-2.5-flash` retired) | **$0.00** |
 | **Addis AI (`Addis Voices 2`)** | `am-yohanes-calm`, `am-meron`, `om-bikila`, `om-hawi` | **Br 500.00 (500 ETB)** signup testing balance (`5 ETB / audio min`, ~100 free mins) | **6.83 ETB** (~$0.055) from free credit (**Br 493.17 remaining**) |
 | **Cloudflare Workers AI** | `@cf/black-forest-labs/flux-2-klein-4b` | **10,000 Neurons / day** free (resets `00:00 UTC`), zero credit card | **$0.00** |
-| **Google Colab** | Free `T4 GPU` (15 GB VRAM) | Free dynamic T4 sessions (subject to idle timeout) | **$0.00** *(GPU mins pending final run)* |
+| **Google Colab** | Free `T4 GPU` (15 GB VRAM / `12.7 GB` RAM) | Free dynamic T4 sessions | **$0.00** (`0.468 GPU min` for 3 ACE-Step 1.5 tracks; `12.7 GB` RAM hit OOM on Wan2.2-5B) |
+| **Hugging Face ZeroGPU** | `prithivMLmods/Wan2.2-Fast` | Free community ZeroGPU Space | **$0.00** (`2` hero video clips generated: `shot_01.mp4`, `shot_10.mp4`) |
 | **Local CPU (`FFmpeg 9.0.2`)** | `libx264`, `zoompan`, `sidechaincompress`, `loudnorm`, `libass` | Unlimited local execution via `imageio-ffmpeg` | **$0.00** |
 
 ---
